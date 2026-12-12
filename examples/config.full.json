@@ -1,0 +1,59 @@
+{
+  "disk": {
+    "paths": ["/", "/home"],
+    "warn_pct": 80,
+    "fail_pct": 90
+  },
+  "memory": {
+    "warn_pct": 75,
+    "fail_pct": 90
+  },
+  "systemd": {
+    "services": ["sshd"]
+  },
+  "containers": {
+    "names": ["web"],
+    "runtime": "auto"
+  },
+  "http": {
+    "endpoints": [
+      {"url": "http://localhost:8080/", "warn_ms": 2000, "fail_ms": 5000},
+      {"url": "http://localhost:9090/", "name": "metrics", "expect_status": 200}
+    ]
+  },
+  "files": {
+    "watch": [
+      {"path": "/mnt/backup/nightly", "max_age_hours": 26, "min_bytes": 1}
+    ]
+  },
+  "certs": {
+    "hosts": ["example.com"],
+    "warn_days": 21,
+    "fail_days": 7
+  },
+  "smart": {
+    "devices": ["/dev/sda"]
+  },
+  "reboot": {
+    "enabled": true
+  },
+  "push": {
+    "send": "always",
+    "warn_is_down": false,
+    "targets": [
+      {"type": "uptime-kuma", "url": "https://kuma.example/api/push/TOKEN"},
+      {"type": "healthchecks", "url": "https://hc-ping.com/UUID"},
+      {"type": "webhook", "url": "https://example/hook"},
+      {"type": "ntfy", "url": "https://ntfy.sh/homelab-health-alerts", "token": "tk_xxx", "send": "changes"}
+    ]
+  },
+  "hosts": {
+    "server2": {
+      "ssh": "user@server2",
+      "config": "server2.yaml",
+      "push": [
+        {"type": "uptime-kuma", "url": "https://kuma.example/api/push/TOKEN2"}
+      ]
+    }
+  }
+}

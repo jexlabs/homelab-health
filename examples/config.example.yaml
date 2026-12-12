@@ -1,0 +1,75 @@
+# homelab-health example configuration.
+# This example PASSES on a normal Linux box: it only checks
+# disk space, memory, failed systemd units and pending reboots.
+#
+# The rule: with NO config file, the default four checks run.
+# WITH a config file, only the sections it contains are checked.
+# A section present but null (e.g. "disk:" with nothing under it)
+# runs that check with the tool's default settings.
+# Delete or comment out what you do not want checked.
+
+disk:
+  paths: ['/']          # a list of paths; two on the same filesystem report once
+  warn_pct: 80          # default 80
+  fail_pct: 90          # default 90
+
+memory:
+  warn_pct: 75          # default 75
+  fail_pct: 90          # default 90
+
+systemd:
+  # No 'services' list: report any failed units on this machine.
+  # With a list, only those services are watched:
+  # services: ['ssh']  # "ssh" on Debian/Ubuntu, "sshd" on Fedora/Arch
+
+reboot:
+  enabled: true
+
+# ---- Everything below is off unless you uncomment it. ----
+
+# containers:
+#   names: ['web']
+#   runtime: auto            # auto | docker | podman
+
+# http:
+#   endpoints:
+#     - url: 'http://localhost:8080/'
+#       warn_ms: 2000
+#       fail_ms: 5000
+#     - url: 'http://localhost:9090/'
+#       name: metrics
+#       expect_status: 200
+
+# files:                    # backup and job freshness
+#   watch:
+#     - path: /mnt/backup/nightly   # file, or folder (newest file inside)
+#       max_age_hours: 26
+#       min_bytes: 1
+
+# certs:                    # TLS certificate expiry
+#   hosts: ['example.com']
+#   warn_days: 21
+#   fail_days: 7
+
+# smart:                    # needs smartctl; root for most devices
+#   devices: ['/dev/sda']
+
+# push:                     # send results to your other tools
+#   send: always            # always | problems | changes (default always)
+#   warn_is_down: false     # does a WARN count as down? (default false)
+#   targets:
+#     - type: uptime-kuma   # Kuma "Push" monitor; paste its whole URL
+#       url: https://kuma.example/api/push/TOKEN
+#     - type: healthchecks  # healthchecks.io or self-hosted
+#       url: https://hc-ping.com/UUID
+#     - type: webhook       # anything else: POST the JSON report
+#       url: https://example/hook
+#     - type: ntfy          # ntfy.sh or your own ntfy server
+#       url: https://ntfy.sh/homelab-health-alerts
+#       token: tk_...       # optional access token (send: Bearer)
+#       send: changes       # optional: override the section's send mode
+
+# hosts:                    # other machines over SSH (need python3 + key ssh)
+#   server2:
+#     ssh: user@server2
+#     config: server2.yaml  # that machine's checks; path relative to this file

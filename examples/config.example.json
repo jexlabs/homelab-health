@@ -1,0 +1,15 @@
+{
+  "disk": {
+    "paths": ["/"],
+    "warn_pct": 80,
+    "fail_pct": 90
+  },
+  "memory": {
+    "warn_pct": 75,
+    "fail_pct": 90
+  },
+  "systemd": {},
+  "reboot": {
+    "enabled": true
+  }
+}

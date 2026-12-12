@@ -1,0 +1,17 @@
+#!/bin/sh
+# homelab-health launcher.
+# Resolves symlinks (so it works linked into /usr/local/bin) and
+# quotes paths (so folder names with spaces are fine).
+set -e
+src="$0"
+# Follow symlinks portably (readlink -f is not on macOS).
+while [ -L "$src" ]; do
+    dir=$(dirname "$src")
+    tgt=$(readlink "$src")
+    case "$tgt" in
+        /*) src="$tgt" ;;
+        *)  src="$dir/$tgt" ;;
+    esac
+done
+here=$(dirname "$src")
+exec python3 "$here/homelab_health.py" "$@"
